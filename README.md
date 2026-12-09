@@ -1,33 +1,41 @@
-# BMO — asistente conversacional local 🤖
+# BMO
 
-Proyecto personal en Python, inspirado en el personaje BMO. Combina conversación por voz, un modelo de lenguaje local, síntesis de voz y una capa opcional de visión por cámara. Está pensado para experimentar en un computador y adaptar a Raspberry Pi 5.
+BMO is a personal Python project inspired by the character. It is a local voice assistant that brings together speech recognition, a locally hosted language model, speech synthesis, and optional camera-based vision.
 
-> **Qué significa “local”:** voz y conversación se procesan en el equipo con los modelos configurados. La instalación inicial descarga dependencias/modelos y el buscador factual opcional usa DuckDuckGo, por lo que esa función requiere internet y envía la consulta de búsqueda.
+## What it can do
 
-## Funciones principales
+- Transcribe microphone input with faster-whisper.
+- Generate responses with Ollama and a locally installed model (the configured default is `qwen2.5:1.5b`).
+- Speak responses in Spanish with Piper TTS.
+- Optionally detect faces with OpenCV and create embeddings with ONNX Runtime when a face model is configured.
+- Keep conversation context and settings on the local machine.
+- Optionally search the web for factual information. This feature needs an internet connection and sends the search query to DuckDuckGo.
+- Run with a graphical window or in headless mode for device and service experiments.
 
-- **Escucha y transcripción:** `faster-whisper` convierte audio del micrófono a texto.
-- **Conversación:** Ollama ejecuta localmente el modelo configurado; el valor usado por defecto es `qwen2.5:1.5b`.
-- **Respuesta hablada:** Piper TTS genera voz en español. Si no está instalado el modelo de voz, el programa puede continuar mostrando texto.
-- **Visión opcional:** OpenCV detecta rostros y ONNX Runtime extrae embeddings cuando está disponible `data/face_model.onnx`.
-- **Memoria y contexto:** guarda estado/contexto localmente y permite ampliar el prompt con `data/brain_context.txt`.
-- **Ajustes de dispositivos:** selección de micrófono, cámara y salida de audio; hay una opción sin ventana gráfica para pruebas tipo servicio.
-- **Conocimiento factual:** combina una base local con búsquedas opcionales en línea.
+## Technology stack
 
-## Tecnologías
+| Component | Technology | Declared version |
+| --- | --- | --- |
+| Language | Python | Project runtime; see your Python installation |
+| Local model runtime | Ollama | Python client `>=0.3.0` |
+| Speech recognition | faster-whisper | `>=1.0.0` |
+| Speech synthesis | Piper TTS | `>=1.2.0` |
+| Computer vision | OpenCV | `>=4.8.0` |
+| Face embedding runtime | ONNX Runtime | `>=1.17.0` |
+| Numerical processing | NumPy | `>=1.24.0` |
+| Audio input/output | sounddevice, soundfile | `>=0.4.6`, `>=0.12.1` |
+| Image handling | Pillow | `>=10.0.0` |
 
-Python · OpenCV · ONNX Runtime · faster-whisper · Ollama · Piper TTS · NumPy
+These are minimum versions declared in `requirements.txt`, not a claim that every environment runs the same resolved versions. Features depend on the installed model files and connected devices.
 
-## Requisitos
+## Requirements
 
-- Python instalado y dependencias de `requirements.txt`.
-- Ollama instalado con el modelo elegido descargado para usar el chat.
-- Micrófono y altavoz para las funciones de voz.
-- Cámara y modelo ONNX solo para la función de visión.
+- Python and the packages listed in `requirements.txt`.
+- Ollama with the selected language model downloaded to use conversation.
+- A microphone and speaker for voice interaction.
+- A camera and configured ONNX model only if you want to try vision features.
 
-El consumo y la velocidad dependen del modelo y el hardware. En Raspberry Pi conviene probar primero con Whisper `tiny` y el modo `BMO_HEADLESS=true`.
-
-## Instalación rápida
+## Quick start (Windows PowerShell)
 
 ```powershell
 python -m venv .venv
@@ -38,33 +46,33 @@ python scripts/download_voice.py
 python -m src.main
 ```
 
-Para probar los dispositivos y preparar la cámara:
+To configure devices and check the setup:
 
 ```powershell
 python scripts/configure_devices.py
 python scripts/smoke_check.py
 ```
 
-El archivo `config.json` y las variables `BMO_CAMERA_INDEX`, `BMO_MIC_DEVICE`, `BMO_OUTPUT_DEVICE`, `BMO_HEADLESS`, `BMO_LLM_NUM_PREDICT`, `BMO_WHISPER_MODEL` y `BMO_BRAIN_CONTEXT_HOT_RELOAD` permiten ajustar la ejecución. `Q` cierra la aplicación.
+The program reads `config.json` and supports environment settings for camera, microphone, audio output, headless mode, Whisper model selection, and context reload. Press `Q` to close the graphical application.
 
-## Organización del proyecto
+## Project layout
 
 ```text
-src/brain/    diálogo, contexto, búsqueda factual y respuestas
-src/voice/    reconocimiento de voz y síntesis de voz
-src/vision/   detección de rostros y embeddings opcionales
-src/memory/   memoria persistente local
-src/config/   configuración y dispositivos
-scripts/      descarga, diagnóstico y configuración
-assets/       recursos visuales
+src/brain/    conversation, context, factual search, and responses
+src/voice/    speech recognition and synthesis
+src/vision/   face detection and optional embeddings
+src/memory/   local persistent memory
+src/config/   settings and device configuration
+scripts/      downloads, diagnostics, and setup
+assets/       visual resources
 ```
 
-Hay guías adicionales para [aprender Python con BMO](docs/GUIA_APRENDIZAJE_PYTHON_Y_BMO.md) y para [adaptarlo a Raspberry Pi 5](GUIA_IMPLEMENTACION_RPI5.md).
+Additional guides cover [learning Python with BMO](docs/GUIA_APRENDIZAJE_PYTHON_Y_BMO.md) and [running BMO on Raspberry Pi 5](GUIA_IMPLEMENTACION_RPI5.md).
 
-## Privacidad y datos
+## Privacy
 
-BMO puede guardar nombres, embeddings faciales e historial de conversación en archivos locales bajo `data/`. El repositorio actualmente contiene archivos de esas categorías. No uses información personal o biométrica de otras personas; antes de compartir una copia, revisa y sustituye esos datos por ejemplos ficticios. El buscador factual opcional envía consultas a DuckDuckGo; no introduzcas información confidencial en esas consultas.
+BMO can store names, face embeddings, and conversation history in local files under `data/`. The repository currently contains files in these categories. Review and replace personal or biometric information with fictional examples before sharing a copy. Do not use other people's biometric data without permission. Optional web search sends queries to DuckDuckGo; do not include confidential information in those queries.
 
-## Autoría
+## Authorship and third-party work
 
-© Texon999. Derechos reservados sobre el código original de mi autoría; no se concede aquí una licencia abierta de reutilización. BMO es un proyecto inspirado en un personaje de terceros, y las dependencias, modelos y recursos externos mantienen sus propias licencias y titulares.
+Copyright applies to my original code; this README does not grant an open-source license to reuse or redistribute it. BMO is inspired by a third-party character. Dependencies, models, and external assets retain their own licenses and respective rights holders.
