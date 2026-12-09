@@ -1,5 +1,9 @@
 # BMO
 
+![BMO running in its desktop window](assets/bmo-running.png)
+
+*BMO running locally in its desktop window.*
+
 BMO is a personal Python project inspired by the character. It is a local voice assistant that brings together speech recognition, a locally hosted language model, speech synthesis, and optional camera-based vision.
 
 ## What it can do
