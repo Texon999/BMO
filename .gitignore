@@ -6,11 +6,22 @@ __pycache__/
 venv/
 *.egg-info/
 
+# Local environment files; keep the example template tracked
+.env
+.env.*
+!.env.example
+
 # Data - keep structure but ignore model/history
 data/trainer.yml
 data/history/
 data/names.json
 data/persons.json
+data/memory.json
+data/chat_memory.json
+data/chat_history.json
+data/brain_context.txt
+data/face_model.onnx
+data/test_*.json
 
 # Voices (large binary files)
 voices/*.onnx
